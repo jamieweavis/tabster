@@ -66,12 +66,7 @@ Grab the latest build from the [**releases page**](https://github.com/jamieweavi
 | --- | --- |
 | **macOS** (Apple Silicon or Intel, 26.0+) | `Tabster-<version>-macos-universal.dmg` |
 
-> [!NOTE]
-> The app is ad-hoc signed but not notarised, so Gatekeeper will block it the first time. Right-click Tabster.app and choose **Open**, or run:
->
-> ```sh
-> xattr -dr com.apple.quarantine /Applications/Tabster.app
-> ```
+Open the `.dmg`, drag Tabster to Applications and open it. Tabster is signed and notarised by Apple, so just click **Open** if macOS asks whether you're sure.
 
 ## Usage
 
