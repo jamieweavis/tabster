@@ -23,6 +23,9 @@ CONFIG=release just app # optimised universal (arm64 + x86_64) build; `just dmg`
 - Snapshot tests use `insta`: review with `cargo insta review` (or `INSTA_UPDATE=always`).
 - `TABSTER_DATA_DIR` / `TABSTER_CONFIG` override the data dir / config path (handy for testing).
 - `TABSTER_SIGN_IDENTITY="-"` signs ad hoc (default "Apple Development").
+- Releases are signed with Developer ID and notarized by `scripts/sign-release.sh`, in a CI job of its own:
+  the secrets live in the `release` GitHub environment, limited to `main`. Every release must keep the same
+  team and bundle id, or users lose permissions they granted (system audio recording) when they upgrade.
 - DEBUG harnesses (launch through LaunchServices — `open -n -W --env K=V … build/Tabster.app`; running the
   binary directly can leave the app without a window):
   - `TABSTER_IMPORT=a:b`, `TABSTER_SNAPSHOT=<dir>`, `TABSTER_SELECT=<row>`: library window (`DebugHooks.swift`)

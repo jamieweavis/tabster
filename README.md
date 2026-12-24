@@ -116,4 +116,6 @@ CONFIG=release just dmg  # build/Tabster-<version>-macos-universal.dmg (+ .sha25
 
 Release builds are universal (arm64 + x86_64), which needs `rustup target add x86_64-apple-darwin`. Debug builds are native only; `UNIVERSAL=0/1` overrides either.
 
-Releases are automated with [release-plz](https://release-plz.dev): every push to `main` opens a release PR that bumps the version and updates `CHANGELOG.md` from the Conventional Commits. Merging it tags the release, and CI attaches the `.dmg` and publishes it.
+Releases are automated with [release-plz](https://release-plz.dev): every push to `main` opens a release PR that bumps the version and updates `CHANGELOG.md` from the Conventional Commits. Merging it tags the release, and CI signs the app with Developer ID, has Apple notarise the `.dmg`, attaches it and publishes the release.
+
+To test signing without releasing, run the **build** workflow by hand on `main` (Actions › build › Run workflow). It signs and notarises `main` as it is and keeps the `.dmg` as an artifact for 7 days. Signing is done by [`scripts/sign-release.sh`](scripts/sign-release.sh), with its secrets in the `release` environment.

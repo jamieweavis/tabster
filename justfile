@@ -13,7 +13,6 @@ rust_out := if universal == "1" { justfile_directory() / "target" / "aarch64-app
 # Where the shell links libtabster_core.a from (lipo'd fat archive when universal).
 lib_dir := if universal == "1" { justfile_directory() / "build" / "universal" / config } else { rust_out }
 swift_arch := if universal == "1" { "--arch arm64 --arch x86_64" } else { "" }
-dmg_arch := if universal == "1" { "universal" } else if arch() == "aarch64" { "arm64" } else { "x86_64" }
 ffi_dir := "shell/Sources/TabsterCoreFFI/include"
 generated_dir := "shell/Sources/Tabster/Generated"
 app := "build/Tabster.app"
@@ -66,12 +65,7 @@ app: build soundfont
 dmg: app
     #!/usr/bin/env bash
     set -euo pipefail
-    dmg="build/Tabster-$({{just_executable()}} version)-macos-{{dmg_arch}}.dmg"
-    rm -rf build/dmg
-    mkdir -p build/dmg
-    cp -R {{app}} build/dmg/
-    ln -s /Applications build/dmg/Applications
-    hdiutil create -volname Tabster -srcfolder build/dmg -format UDZO -ov "$dmg"
+    dmg="$(scripts/dmg.sh {{app}})"
     (cd build && shasum -a 256 "$(basename "$dmg")" > "$(basename "$dmg").sha256")
 
 # Redraw the app icon (tools/icon.swift) into Resources/Bundle/AppIcon.icns and the README's .github/icon.png
