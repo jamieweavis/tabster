@@ -740,7 +740,7 @@ fn emit_system(ctx: &Ctx, range: Range<usize>, top: f32, avail: f32, last: bool)
     let (f, fr) = justify(avail - fixed, busy, rests, last);
     // With a fixed count per line, every bar (or multi-bar rest) gets the same width, the last
     // line's too: what's left after its fixed decorations goes to its columns.
-    let slot = (ctx.per_row > 0).then(|| avail / ctx.per_row as f32);
+    let slot = (ctx.per_row > 0).then_some(avail / ctx.per_row as f32);
     let content_w = |p: &Prep, w: f32| (w - p.left - p.right).max(m.s);
 
     let frame_y = rows.staff_top - m.ls / 2.0;
