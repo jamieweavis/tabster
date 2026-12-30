@@ -24,6 +24,7 @@ Native macOS Guitar Pro tab player that plays along in sync with YouTube for aud
 - **Watched folders**: point Tabster at a folder and new tabs are imported automatically
 - **Practice tools**: loop, adjust the tempo, and use the metronome
 - **YouTube sync**: attach any embeddable YouTube video to a tab and the cursor follows the recording
+- **Automatic sync**: Tabster listens to the video as it plays and lines up every bar of the tab with it
 - **Finds the video for you**: new tabs are matched to YouTube by artist, title, channel, version and length, and a confident match is attached automatically
 - **Tab audio**: no video? Hear the tab itself through a built-in General MIDI synth
 - **Private by design**: no account and no cloud. Your tabs stay on your Mac; YouTube only sees what it needs to search for and play a video
@@ -31,7 +32,13 @@ Native macOS Guitar Pro tab player that plays along in sync with YouTube for aud
 
 ### Syncing a video
 
-Recordings rarely match the tab's tempo exactly, so Tabster gives you three ways to line them up:
+Recordings rarely match the tab's tempo exactly, so Tabster can line them up for you by listening. Choose **Sync to Video** in the viewer, then **Listen**. The video plays from the start, and the tab is synced when it ends or when you choose **Stop & Sync**. It needs at least 15 seconds, and hearing the whole song gives the best result.
+
+To sync your whole library, choose **Sync Untracked Tabs** in the library's toolbar. It plays through each tab's video in turn (this can take some time depending on the number of tabs and the length of their videos).
+
+The first time, macOS asks for permission to record system audio. The audio is analysed on your Mac and never saved.
+
+You can also sync by hand:
 
 | Method | Best for |
 | --- | --- |
@@ -72,7 +79,7 @@ Open the `.dmg`, drag Tabster to Applications and open it. Tabster is signed and
 
 1. Launch **Tabster** and drop some Guitar Pro files (or a folder of them) onto the library window, or use **File › Import** (⌘O).
 2. Open a tab and press play to hear it through the built-in synth.
-3. To play along with a recording, sync the tab to its YouTube video from the viewer. Tabster usually finds the video by itself (see [Finding the video](#finding-the-video)); otherwise use **Find on YouTube…** in the video menu.
+3. To play along with a recording, sync the tab to its YouTube video from the viewer (see [Syncing a video](#syncing-a-video)). Tabster usually finds the video by itself (see [Finding the video](#finding-the-video)); otherwise use **Find on YouTube…** in the video menu.
 
 Tabs are stored in `~/Library/Application Support/Tabster` and settings in `~/.config/tabster.toml`.
 
