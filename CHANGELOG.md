@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.5](https://github.com/jamieweavis/tabster/compare/v0.1.4...v0.1.5) - 2026-12-30
+
+### Fixed
+
+- satisfy clippy 1.101's unnecessary_lazy_evaluations
+
+### Other
+
+- describe automatic sync in the README
+
 ## [0.1.4](https://github.com/jamieweavis/tabster/compare/v0.1.3...v0.1.4) - 2026-12-24
 
 ### Fixed
